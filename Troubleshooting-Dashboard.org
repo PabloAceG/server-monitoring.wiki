@@ -1,0 +1,22 @@
+Let's begin for the very basics: do you know what Ansible is?
+
+If you don't... I suggest you go take a look, there are many resources that'll help you run a playbook. Like... now, go and come back only once you know your stuff.
+
+But... if you're here, as in this line, that means we screwed up somewhere in the middle... or after. 
+
+** Can't install packages
+
+I, personally, I'm running this using Proxmox. One of the problems I encountered was that the default repository list referenced some enterprise content (for which I obviously do not have a subscription). If that is the case and you're encountering something like this
+
+#+NAME: error_enterprise_repositories
+#+BEGIN_src bash
+PLAY [pve] ************************************************************************************************************************************************************************
+
+TASK [Gathering Facts] ************************************************************************************************************************************************************
+ok: [xxx.xxx.xxx.xxx]
+
+TASK [Install Docker dependencies] ************************************************************************************************************************************************
+failed: [xxx.xxx.xxx.xxx] (item=ca-certificates) => {"ansible_loop_var": "item", "changed": false, "item": "ca-certificates", "msg": "Failed to update apt cache: E:Failed to fetch https://enterprise.proxmox.com/debian/pve/dists/bullseye/InRelease  401  Unauthorized [IP: 212.224.123.70 443], E:The repository 'https://enterprise.proxmox.com/debian/pve bullseye InRelease' is not signed."}
+#+END_src
+
+Remove the file =/etc/apt/sources.list.d/pve-enterprise.list=. More in [[https://pve.proxmox.com/wiki/Package_Repositories][the official documentation]].
